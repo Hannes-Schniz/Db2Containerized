@@ -1,5 +1,27 @@
 FROM icr.io/db2_community/db2:11.5.8.0 
 
+RUN useradd -m db2inst &&\
+  groupadd db2adm &&\
+  usermod -a -G db2adm db2inst 
+
+RUN echo "db2inst1 ALL=NOPASSWD: sudo su" >> /etc/sudoers
+
+RUN mkdir /dataDir &&\
+  chmod 750 /dataDir &&\
+  chown db2inst:db2adm /dataDir &&\
+  mkdir /dblogs &&\
+  chmod 750 /dblogs &&\
+  chown db2inst:db2adm /dblogs
+
+USER db2inst
+
+WORKDIR /home/db2inst1
+
+COPY scripts /dataDir/scripts
+COPY templates /dataDir/templates
+
+RUN echo "alias ll='ls -la'" >> $HOME/.bashrc &&\
+  bash /dataDir/scripts/setupInst.sh
 
 
 
