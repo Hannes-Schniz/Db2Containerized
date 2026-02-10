@@ -1,6 +1,6 @@
 FROM icr.io/db2_community/db2:11.5.8.0 
 
-RUN useradd -m db2inst &&\
+RUN useradd -m -s /bin/bash db2inst &&\
   groupadd db2adm &&\
   usermod -a -G db2adm db2inst 
 
